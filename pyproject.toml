@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "app-project"
+name = "surrender-calc"
 version = "0.1.0"
 description = "Synthetic project created from the AI-SDLC template"
 requires-python = ">=3.11"

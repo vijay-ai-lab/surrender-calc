@@ -11,3 +11,8 @@
 - REQ-009: The system shall accept an account value of zero.
 - REQ-010: The system shall reject a policy year below 1 with a clear message.
 - REQ-011: The system shall reject a policy year that is not a whole number with a clear message.
+- REQ-012: The system shall reject an account value with more than two decimal places with a clear message.
+- REQ-013: The system shall name the rejected input and the rule it broke in every clear message.
+- REQ-014: The system shall reject a missing account value or policy year with a clear message.
+- REQ-015: The system shall reject a non-numeric account value or policy year with a clear message.
+- REQ-016: The system shall provide a command-line interface as its only user interface.

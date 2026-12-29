@@ -30,7 +30,7 @@ body:
     attributes:
       label: Data touched
       options:
-        - None
+        - No data
         - Synthetic only
         - Real data (needs human-only path)
     validations:

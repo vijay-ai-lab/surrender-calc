@@ -1,0 +1,6 @@
+case_id,amount,rate,years,expected
+two_years,1000,0.05,2,100
+zero_rate,500,0,10,0
+zero_years,500,0.04,0,0
+one_year,200,0.1,1,20
+small,1,0.5,1,0.5

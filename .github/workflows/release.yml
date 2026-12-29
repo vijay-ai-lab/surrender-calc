@@ -1,0 +1,39 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: Rollback drill (fail the production smoke step)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  ci:
+    # new-project.sh sets PROJECT_READY after the environments exist.
+    if: vars.PROJECT_READY == 'true'
+    uses: vijay-ai-lab/ai-sdlc-framework/.github/workflows/ci.yml@cebb2d35f64652e319f1033ff3395620bcc85101
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      id-token: write
+
+  release:
+    needs: ci
+    if: vars.PROJECT_READY == 'true'
+    uses: vijay-ai-lab/ai-sdlc-framework/.github/workflows/release.yml@cebb2d35f64652e319f1033ff3395620bcc85101
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      simulate-failure: ${{ inputs.simulate_failure == true }}

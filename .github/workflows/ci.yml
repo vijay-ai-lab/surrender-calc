@@ -1,0 +1,18 @@
+name: ci
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    # Pin to a framework commit sha (run pin-framework.sh). Never a branch name.
+    uses: vijay-ai-lab/ai-sdlc-framework/.github/workflows/ci.yml@cebb2d35f64652e319f1033ff3395620bcc85101
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      id-token: write

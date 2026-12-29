@@ -1,0 +1,47 @@
+# Policy for this app. Read by the shared checks in ai-sdlc-framework.
+# In a pull request the checks use the copy on the BASE branch, so a PR cannot loosen its own
+# gates; a change here takes effect only after it is merged. Owned via CODEOWNERS.
+# The framework also enforces floors (minimum coverage, maximum PR size) that this file cannot beat.
+
+[project]
+package = "app_core"
+smoke_module = "app_core.smoke"
+
+[oracle]
+csv = "tests/oracles/known_answers.csv"
+test_prefix = "test_matches_known_answer["
+
+[gates]
+min_coverage = 80
+max_changed_lines = 400
+size_exclude = ["*.lock", "tests/oracles/*"]
+
+[approvals]
+# GitHub users who may approve the acceptance criteria of an intent issue.
+intent_approvers = ["vingle-cmyk"]
+
+[dependencies]
+# Allowlist: every package in these files (direct and indirect) must be listed here.
+# To add one, merge a PR that changes only this list, then add the package in a second PR.
+files = ["requirements-dev.lock"]
+allowed = [
+  "coverage",
+  "iniconfig",
+  "packaging",
+  "pluggy",
+  "pygments",
+  "pytest",
+  "pytest-cov",
+  "ruff",
+]
+
+[protected]
+# Paths an agent-authored pull request may never change. The framework adds its own floor list
+# (workflows, policy, CODEOWNERS, build and lint config, lock files); this list can only add to it.
+extra = [
+  "tests/oracles/*",
+  "tools/*",
+  "tests/test_oracle.py",
+  "tests/test_sandbox.py",
+  "src/app_core/smoke.py",
+]
